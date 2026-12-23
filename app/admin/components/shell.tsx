@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName, Logo } from "./icons";
+import { isPublicDemo } from "../data";
 
 const navigation: { name: string; href: string; icon: IconName }[] = [
   { name: "Обзор", href: "/admin", icon: "home" },
@@ -14,10 +15,10 @@ const navigation: { name: string; href: string; icon: IconName }[] = [
 ];
 
 export function FactoryShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
   const active = (href: string) =>
     href === "/admin"
-      ? pathname === href
+      ? pathname === href || (isPublicDemo && pathname === "/")
       : pathname === href || pathname.startsWith(href + "/");
 
   function navLink(item: (typeof navigation)[number]) {
@@ -57,26 +58,33 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
               href: "/admin/settings",
               icon: "settings",
             })}
-            {navLink({
-              name: "Проект",
-              href: "/admin/project",
-              icon: "document",
-            })}
+            {!isPublicDemo &&
+              navLink({
+                name: "Проект",
+                href: "/admin/project",
+                icon: "document",
+              })}
           </nav>
           <div className="factory-workspace">
             <div className="factory-avatar">V</div>
             <div className="factory-workspace-name">
               <strong>vibecoding.tech</strong>
-              <span>Рабочее пространство</span>
+              <span>
+                {isPublicDemo
+                  ? "Публичная демонстрация"
+                  : "Рабочее пространство"}
+              </span>
             </div>
-            <a
-              className="factory-logout"
-              href="/logout"
-              title="Выйти"
-              aria-label="Выйти"
-            >
-              <Icon name="logout" size={18} />
-            </a>
+            {!isPublicDemo && (
+              <a
+                className="factory-logout"
+                href="/logout"
+                title="Выйти"
+                aria-label="Выйти"
+              >
+                <Icon name="logout" size={18} />
+              </a>
+            )}
           </div>
         </div>
       </aside>

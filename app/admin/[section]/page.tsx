@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formats, stages, videos } from "../data";
+import { formats, stages, videos, isPublicDemo } from "../data";
 import { Icon } from "../components/icons";
 import { VideoCard } from "../components/video-card";
 
@@ -33,6 +33,11 @@ const sections = {
 } as const;
 
 type Section = keyof typeof sections;
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return Object.keys(sections).map((section) => ({ section }));
+}
 
 function SectionContent({ section }: { section: Section }) {
   switch (section) {
@@ -157,9 +162,11 @@ function SectionContent({ section }: { section: Section }) {
               <span className="text-tag">Не подключено</span>
             </div>
           ))}
-          <Link className="subtle-link" href="/admin/project">
-            Документация проекта <Icon name="arrow" size={17} />
-          </Link>
+          {!isPublicDemo && (
+            <Link className="subtle-link" href="/admin/project">
+              Документация проекта <Icon name="arrow" size={17} />
+            </Link>
+          )}
         </section>
       );
   }
