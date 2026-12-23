@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { formatNumber, videos } from "../../data";
 import { Icon } from "../../components/icons";
 
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return videos.map(({ id }) => ({ id }));
+}
+
 export default async function VideoPage({
   params,
 }: {

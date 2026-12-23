@@ -1,3 +1,6 @@
+export const isPublicDemo = process.env.NEXT_PUBLIC_PAGES_DEMO === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const periods = {
   week: {
     label: "7 дней",
@@ -40,7 +43,7 @@ export const videos = [
     id: "before-after",
     title: "До / после",
     description: "Показываем, как меняется рабочий процесс разработчика с ИИ.",
-    image: "/covers/before-after.webp",
+    image: `${basePath}/covers/before-after.webp`,
     views: 82000,
     retention: "59%",
     duration: "0:58",
@@ -50,7 +53,7 @@ export const videos = [
     id: "demo",
     title: "Демо за минуту",
     description: "Показываем процесс создания интерфейса и готовый результат.",
-    image: "/covers/demo.webp",
+    image: `${basePath}/covers/demo.webp`,
     views: 54000,
     retention: "50%",
     duration: "0:46",
@@ -60,7 +63,7 @@ export const videos = [
     id: "ai",
     title: "Мемы про ИИ",
     description: "Обычная ситуация в работе с ИИ через узнаваемый юмор.",
-    image: "/covers/ai.webp",
+    image: `${basePath}/covers/ai.webp`,
     views: 31000,
     retention: "52%",
     duration: "0:49",

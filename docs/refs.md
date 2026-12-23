@@ -14,3 +14,8 @@
 - [Prefect](https://www.prefect.io/blog/recover-failed-pipeline-steps-and-inspect-run-history) — видимость этапов автоматических процессов и ошибок.
 
 Общее: данные быстро читаются, подробности конкретного объекта открываются по действию, работа автоматизации видна. В «Заводе» обзор оставляем компактным, остальные показатели раскрываем в соответствующих разделах.
+
+## Публикация
+
+- [Next.js: static exports](https://nextjs.org/docs/app/guides/static-exports) — экспорт маршрутов и ограничения серверных функций.
+- [GitHub Pages: configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) — ветка для готового статического артефакта.
