@@ -5,8 +5,7 @@ export default function Home() {
     <main className="pt-[20vh]">
       <h1>{title()}</h1>
       <p>
-        Здесь собраны спецификация проекта, журнал решений и результат последней
-        проверки.
+        «Завод» — производство коротких видео для продвижения vibecoding.tech.
       </p>
       <Link href="/admin">Открыть панель →</Link>
     </main>
