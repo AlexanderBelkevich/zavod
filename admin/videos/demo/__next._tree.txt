@@ -1,0 +1,7 @@
+:HL["/zavod/_next/static/chunks/01f1mivt_-w01.css","style"]
+:HL["/zavod/_next/static/chunks/3mgmg4tzg9nil.css","style"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"id","t":"d","k":"demo","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"videos","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"admin","h":262240,"c":"$Q2"}]]
+0:{"b":"qxWVotz8OQRK7lWsIGkRb","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
